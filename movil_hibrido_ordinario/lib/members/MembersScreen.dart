@@ -1,0 +1,71 @@
+import 'package:flutter/material.dart';
+import 'package:movil_hibrido_ordinario/members/Member.dart';
+import 'package:movil_hibrido_ordinario/members/MembersService.dart';
+
+class MembersScreen extends StatefulWidget {
+  final MembersService membersService;
+
+  const MembersScreen({super.key, required this.membersService});
+
+  @override
+  State<MembersScreen> createState() => _MembersScreenState();
+}
+
+class _MembersScreenState extends State<MembersScreen> {
+  late Future<List<Member>> _membersFuture;
+
+  @override
+  void initState() {
+    super.initState();
+    _membersFuture = widget.membersService.getMembers();
+  }
+
+  void _reload() {
+    setState(() {
+      _membersFuture = widget.membersService.getMembers();
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('Integrantes')),
+      body: FutureBuilder<List<Member>>(
+        future: _membersFuture,
+        builder: (context, snapshot) {
+          if (snapshot.connectionState != ConnectionState.done) {
+            return const Center(child: CircularProgressIndicator());
+          }
+
+          if (snapshot.hasError) {
+            return Center(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const Text('No se pudieron cargar los integrantes.'),
+                  const SizedBox(height: 12),
+                  ElevatedButton(
+                    onPressed: _reload,
+                    child: const Text('Reintentar'),
+                  ),
+                ],
+              ),
+            );
+          }
+
+          final members = snapshot.data ?? [];
+          return ListView.builder(
+            itemCount: members.length,
+            itemBuilder: (context, index) {
+              final member = members[index];
+              return ListTile(
+                title: Text(member.preferredName),
+                subtitle: Text("${member.title}"),
+              );
+            },
+          );
+        },
+      ),
+    );
+  }
+}
