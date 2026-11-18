@@ -24,6 +24,7 @@ class Member {
       preferredName:
           json['preferredName'] ??
           '${json['firstName']} ${json['lastNameName']}',
+      title: json['title'] ?? 'No Title',
     );
   }
 }

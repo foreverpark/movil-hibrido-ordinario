@@ -3,7 +3,7 @@ import 'package:movil_hibrido_ordinario/base/AbstractApiHandler.dart';
 class MembersApi extends AbstractApiHandler<void, String> {
   MembersApi({required super.httpClient});
 
-  static const String _url = 'https://dummyjson.com/products';
+  static const String _url = 'https://dummyjson.com/';
 
   @override
   Future<String> doExecute(void input) {

@@ -1,10 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:movil_hibrido_ordinario/login/LoginService.dart';
+import 'package:movil_hibrido_ordinario/navigation/navigation.dart';
+import 'package:movil_hibrido_ordinario/members/MembersService.dart';
 
 class LoginScreen extends StatefulWidget {
   final LoginService loginService;
+  final MembersService membersService;
 
-  const LoginScreen({super.key, required this.loginService});
+  const LoginScreen({
+    super.key,
+    required this.loginService,
+    required this.membersService,
+  });
 
   @override
   State<LoginScreen> createState() => _LoginScreenState();
@@ -40,8 +47,11 @@ class _LoginScreenState extends State<LoginScreen> {
       );
       if (!mounted) return;
 
-      Navigator.of(context)
-          .pushReplacement(MaterialPageRoute(builder: (_) => NavigatorBar()));
+      Navigator.of(context).pushReplacement(
+        MaterialPageRoute(
+          builder: (_) => NavigatorBar(membersService: widget.membersService),
+        ),
+      );
     } catch (_) {
       if (!mounted) return;
       setState(
