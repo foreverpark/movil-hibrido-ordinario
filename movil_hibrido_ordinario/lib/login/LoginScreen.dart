@@ -54,9 +54,7 @@ class _LoginScreenState extends State<LoginScreen> {
       );
     } catch (_) {
       if (!mounted) return;
-      setState(
-        () => _errorMessage = 'No se pudo iniciar sesión. Verifica tus datos.',
-      );
+      setState(() => _errorMessage = 'Incorrect information.');
     } finally {
       if (mounted) setState(() => _isLoading = false);
     }
@@ -65,7 +63,7 @@ class _LoginScreenState extends State<LoginScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Iniciar sesión')),
+      appBar: AppBar(title: const Text('Sign in')),
       body: Center(
         child: SingleChildScrollView(
           padding: const EdgeInsets.all(24),
@@ -79,21 +77,21 @@ class _LoginScreenState extends State<LoginScreen> {
                 children: [
                   TextFormField(
                     controller: _usernameController,
-                    decoration: const InputDecoration(labelText: 'Usuario'),
+                    decoration: const InputDecoration(labelText: 'Username'),
                     textInputAction: TextInputAction.next,
                     validator: (value) =>
                         (value == null || value.trim().isEmpty)
-                        ? 'Ingresa tu usuario'
+                        ? 'Username is required'
                         : null,
                   ),
                   const SizedBox(height: 16),
                   TextFormField(
                     controller: _passwordController,
-                    decoration: const InputDecoration(labelText: 'Contraseña'),
+                    decoration: const InputDecoration(labelText: 'Password'),
                     obscureText: true,
                     onFieldSubmitted: (_) => _submit(),
                     validator: (value) => (value == null || value.isEmpty)
-                        ? 'Ingresa tu contraseña'
+                        ? 'Password is required'
                         : null,
                   ),
                   const SizedBox(height: 24),
@@ -105,7 +103,7 @@ class _LoginScreenState extends State<LoginScreen> {
                             width: 20,
                             child: CircularProgressIndicator(strokeWidth: 2),
                           )
-                        : const Text('Entrar'),
+                        : const Text('Sign in'),
                   ),
                   if (_errorMessage != null) ...[
                     const SizedBox(height: 16),
