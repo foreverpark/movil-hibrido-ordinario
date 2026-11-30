@@ -3,8 +3,42 @@ import 'package:flutter/material.dart';
 class TeamsScreen extends StatelessWidget {
   const TeamsScreen({super.key});
 
+  // Placeholder data until there's a TeamsService to load real teams.
+  static const List<String> teams = [
+    'equipo 1',
+    'equipo 2',
+    'equipo 3',
+    'equipo 4',
+  ]; // agarrar de la API despues
+
   @override
   Widget build(BuildContext context) {
-    return Scaffold(appBar: AppBar(title: const Text('Teams')));
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('Teams'),
+        centerTitle: true,
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.add),
+            onPressed: () => debugPrint('agregar nuevo equipo'),
+          ),
+        ],
+      ),
+      body: ListView(
+        children: [
+          for (final team in teams)
+            ListTile(
+              title: Text(team),
+              subtitle: const Text('El pepe'),
+              trailing: OutlinedButton(
+                onPressed: () {
+                  debugPrint('abrir pantalla equipo');
+                },
+                child: const Text('View'),
+              ),
+            ),
+        ],
+      ),
+    );
   }
 }
