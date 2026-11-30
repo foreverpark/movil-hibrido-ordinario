@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:movil_hibrido_ordinario/teams/TeamViewScreen.dart';
 
 class TeamsScreen extends StatelessWidget {
   const TeamsScreen({super.key});
@@ -32,7 +33,10 @@ class TeamsScreen extends StatelessWidget {
               subtitle: const Text('7 subteams, 31 members'), // construct from getters probs, subteam.count and members.count
               trailing: OutlinedButton(
                 onPressed: () {
-                  debugPrint('abrir pantalla equipo');
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (_) => const TeamViewScreen()),
+                  );
                 },
                 child: const Text('View'),
               ),
