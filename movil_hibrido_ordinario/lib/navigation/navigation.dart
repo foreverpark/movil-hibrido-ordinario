@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:movil_hibrido_ordinario/members/MembersService.dart';
 import 'package:movil_hibrido_ordinario/members/MembersScreen.dart';
+import 'package:movil_hibrido_ordinario/teams/TeamsScreen.dart';
 
 class NavigatorBar extends StatefulWidget {
   final MembersService membersService;
@@ -19,10 +20,12 @@ class _NavigatorBarState extends State<NavigatorBar> {
 
     final List<Widget> screens = [
       MembersScreen(membersService: membersService),
+      TeamsScreen(), // falta el teamsService y todo eso mirroring lo de members
     ];
 
     const List<BottomNavigationBarItem> items = [
-      BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Integrantes'),
+      BottomNavigationBarItem(icon: Icon(Icons.person), label: 'Members'),
+      BottomNavigationBarItem(icon: Icon(Icons.groups), label: 'Teams'),
     ];
     return Scaffold(
       body: screens[currentIndex],
