@@ -29,7 +29,7 @@ class TeamsScreen extends StatelessWidget {
           for (final team in teams)
             ListTile(
               title: Text(team),
-              subtitle: const Text('El pepe'),
+              subtitle: const Text('7 subteams, 31 members'), // construct from getters probs, subteam.count and members.count
               trailing: OutlinedButton(
                 onPressed: () {
                   debugPrint('abrir pantalla equipo');
