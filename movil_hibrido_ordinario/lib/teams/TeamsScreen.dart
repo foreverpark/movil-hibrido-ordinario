@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:movil_hibrido_ordinario/teams/AddEditTeamScreen.dart';
 import 'package:movil_hibrido_ordinario/teams/TeamViewScreen.dart';
 
 class TeamsScreen extends StatelessWidget {
@@ -21,7 +22,12 @@ class TeamsScreen extends StatelessWidget {
         actions: [
           IconButton(
             icon: const Icon(Icons.add),
-            onPressed: () => debugPrint('agregar nuevo equipo'),
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => const AddEditTeamScreen()),
+              );
+            },
           ),
         ],
       ),
