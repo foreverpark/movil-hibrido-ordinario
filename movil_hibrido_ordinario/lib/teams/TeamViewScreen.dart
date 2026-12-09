@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:movil_hibrido_ordinario/teams/AddEditTeamScreen.dart';
 
 class TeamViewScreen extends StatelessWidget {
   const TeamViewScreen({super.key});
@@ -9,10 +10,30 @@ class TeamViewScreen extends StatelessWidget {
     'equipo 3',
   ]; // agarrar de la API despues
 
+  static const List<String> members = [
+    'integrante 1',
+    'integrante 2',
+    'integrante 3',
+  ]; // igual aca
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('View Team'), centerTitle: true),
+      appBar: AppBar(
+        title: const Text('Team Name'),
+        centerTitle: true,
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.edit),
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => const AddEditTeamScreen()),
+              );
+            },
+          ),
+        ],
+      ),
       body: ListView(
         children: [
           Padding(
@@ -23,10 +44,14 @@ class TeamViewScreen extends StatelessWidget {
                 Text('Description'), // get from api
                 Text('This is a description. Yada yada yada.'), // get from api
                 Text('Last updated on uhhh idk.'), // get from api
+                OutlinedButton(
+                  onPressed: () {},
+                  child: const Text('View all members'),
+                ),
+                Text('Subteams'),
               ],
             ),
           ),
-          // show all members button goes here
           for (final team in subTeams)
             ListTile(
               title: Text(team),
@@ -38,6 +63,19 @@ class TeamViewScreen extends StatelessWidget {
                     MaterialPageRoute(builder: (_) => const TeamViewScreen()),
                   );
                 },
+                child: const Text('View'),
+              ),
+            ),
+          Padding(
+            padding: const EdgeInsets.only(left: 16),
+            child: Text('Members'),
+          ),
+          for (final member in members)
+            ListTile(
+              title: Text(member),
+              subtitle: const Text('Title'),
+              trailing: OutlinedButton(
+                onPressed: () {},
                 child: const Text('View'),
               ),
             ),
