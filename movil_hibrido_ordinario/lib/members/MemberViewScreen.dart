@@ -1,11 +1,23 @@
 import 'package:flutter/material.dart';
 import 'package:movil_hibrido_ordinario/members/AddEditMemberScreen.dart';
 import 'package:movil_hibrido_ordinario/members/Member.dart';
+import 'package:movil_hibrido_ordinario/members/MembersService.dart';
+import 'package:movil_hibrido_ordinario/members/SaveMemberService.dart';
+import 'package:movil_hibrido_ordinario/teams/TeamsService.dart';
 
 class MemberViewScreen extends StatelessWidget {
   final Member member;
+  final SaveMemberService saveMemberService;
+  final MembersService membersService;
+  final TeamsService teamsService;
 
-  const MemberViewScreen({super.key, required this.member});
+  const MemberViewScreen({
+    super.key,
+    required this.member,
+    required this.saveMemberService,
+    required this.membersService,
+    required this.teamsService,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -18,7 +30,12 @@ class MemberViewScreen extends StatelessWidget {
               Navigator.push(
                 context,
                 MaterialPageRoute(
-                  builder: (_) => AddEditMemberScreen(member: member),
+                  builder: (_) => AddEditMemberScreen(
+                    member: member,
+                    saveMemberService: saveMemberService,
+                    membersService: membersService,
+                    teamsService: teamsService,
+                  ),
                 ),
               );
             },

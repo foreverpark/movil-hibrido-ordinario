@@ -2,18 +2,24 @@ import 'package:flutter/material.dart';
 import 'package:movil_hibrido_ordinario/login/LoginService.dart';
 import 'package:movil_hibrido_ordinario/navigation/navigation.dart';
 import 'package:movil_hibrido_ordinario/members/MembersService.dart';
+import 'package:movil_hibrido_ordinario/members/SaveMemberService.dart';
+import 'package:movil_hibrido_ordinario/teams/SaveTeamService.dart';
 import 'package:movil_hibrido_ordinario/teams/TeamsService.dart';
 
 class LoginScreen extends StatefulWidget {
   final LoginService loginService;
   final MembersService membersService;
   final TeamsService teamsService;
+  final SaveMemberService saveMemberService;
+  final SaveTeamService saveTeamService;
 
   const LoginScreen({
     super.key,
     required this.loginService,
     required this.membersService,
     required this.teamsService,
+    required this.saveMemberService,
+    required this.saveTeamService,
   });
 
   @override
@@ -55,6 +61,8 @@ class _LoginScreenState extends State<LoginScreen> {
           builder: (_) => NavigatorBar(
             membersService: widget.membersService,
             teamsService: widget.teamsService,
+            saveMemberService: widget.saveMemberService,
+            saveTeamService: widget.saveTeamService,
           ),
         ),
       );

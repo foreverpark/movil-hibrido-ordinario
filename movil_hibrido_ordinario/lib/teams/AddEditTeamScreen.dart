@@ -1,16 +1,34 @@
 import 'package:flutter/material.dart';
+import 'package:movil_hibrido_ordinario/teams/SaveTeamService.dart';
 import 'package:movil_hibrido_ordinario/teams/Team.dart';
+import 'package:movil_hibrido_ordinario/teams/TeamDto.dart';
 
 class AddEditTeamScreen extends StatefulWidget {
   final Team? team;
+  final SaveTeamService saveTeamService;
 
-  const AddEditTeamScreen({super.key, this.team});
+  const AddEditTeamScreen({
+    super.key,
+    this.team,
+    required this.saveTeamService,
+  });
   @override
   State<AddEditTeamScreen> createState() => _AddEditTeamScreenState();
 }
 
 class _AddEditTeamScreenState extends State<AddEditTeamScreen> {
   late bool active = widget.team?.active ?? true;
+  late String name = widget.team?.name ?? '';
+  late String? description = widget.team?.description;
+  late DateTime? startDate = widget.team?.startDate;
+  late DateTime? endDate = widget.team?.endDate;
+
+  Future<DateTime?> pickDate(DateTime? date) => showDatePicker(
+    context: context,
+    initialDate: date ?? DateTime.now(),
+    firstDate: DateTime(2000),
+    lastDate: DateTime(2100),
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -24,9 +42,15 @@ class _AddEditTeamScreenState extends State<AddEditTeamScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text('Team Name'),
-                TextFormField(initialValue: widget.team?.name),
+                TextFormField(
+                  initialValue: name,
+                  onChanged: (value) => name = value,
+                ),
                 Text('Description'),
-                TextFormField(initialValue: widget.team?.description),
+                TextFormField(
+                  initialValue: description,
+                  onChanged: (value) => description = value,
+                ),
               ],
             ),
           ),
@@ -52,11 +76,23 @@ class _AddEditTeamScreenState extends State<AddEditTeamScreen> {
           ),
           ListTile(
             title: const Text('Start Date'),
-            trailing: const Text('2026/04/28'),
+            trailing: OutlinedButton(
+              onPressed: () async {
+                final picked = await pickDate(startDate);
+                if (picked != null) setState(() => startDate = picked);
+              },
+              child: Text(startDate?.toString().split(' ')[0] ?? '-'),
+            ),
           ),
           ListTile(
             title: const Text('End Date'),
-            trailing: const Text('2026/12/18'),
+            trailing: OutlinedButton(
+              onPressed: () async {
+                final picked = await pickDate(endDate);
+                if (picked != null) setState(() => endDate = picked);
+              },
+              child: Text(endDate?.toString().split(' ')[0] ?? '-'),
+            ),
           ),
           ListTile(
             title: const Text('Active'),
@@ -71,8 +107,26 @@ class _AddEditTeamScreenState extends State<AddEditTeamScreen> {
           ),
           Center(
             child: OutlinedButton(
-              onPressed: () {
-                debugPrint('confirmar equipo'); // post or put or whatever
+              onPressed: () async {
+                try {
+                  await widget.saveTeamService.execute(
+                    TeamDto(
+                      id: widget.team?.id,
+                      name: name,
+                      description: description,
+                      startDate: startDate,
+                      endDate: endDate,
+                      active: active,
+                    ),
+                  );
+                  if (!context.mounted) return;
+                  Navigator.pop(context);
+                } catch (_) {
+                  if (!context.mounted) return;
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(content: Text('No se pudo guardar.')),
+                  );
+                }
               },
               child: const Text('Confirm'),
             ),

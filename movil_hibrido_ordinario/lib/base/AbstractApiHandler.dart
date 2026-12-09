@@ -165,4 +165,35 @@ abstract class AbstractApiHandler<U, T> implements Handler<U, T> {
       throw Exception('Unexpected error in webClientPut: $e');
     }
   }
+
+  Future<String> webClientPatch(
+    String url,
+    Object request, {
+    Map<String, String>? headers,
+  }) async {
+    final uri = Uri.parse(url);
+    final defaultHeaders = {
+      'Content-Type': 'application/json',
+      'Accept': 'application/json',
+      ...?headers,
+    };
+
+    try {
+      final response = await httpClient.patch(
+        uri,
+        headers: defaultHeaders,
+        body: toJson(request),
+      );
+
+      if (response.statusCode >= 400) {
+        throw Exception(
+          'External service error (${response.statusCode}): ${response.body}',
+        );
+      }
+
+      return response.body;
+    } catch (e) {
+      throw Exception('Unexpected error in webClientPatch: $e');
+    }
+  }
 }

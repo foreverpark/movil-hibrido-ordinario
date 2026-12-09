@@ -3,11 +3,20 @@ import 'package:movil_hibrido_ordinario/members/AddEditMemberScreen.dart';
 import 'package:movil_hibrido_ordinario/members/Member.dart';
 import 'package:movil_hibrido_ordinario/members/MemberViewScreen.dart';
 import 'package:movil_hibrido_ordinario/members/MembersService.dart';
+import 'package:movil_hibrido_ordinario/members/SaveMemberService.dart';
+import 'package:movil_hibrido_ordinario/teams/TeamsService.dart';
 
 class MembersScreen extends StatefulWidget {
   final MembersService membersService;
+  final SaveMemberService saveMemberService;
+  final TeamsService teamsService;
 
-  const MembersScreen({super.key, required this.membersService});
+  const MembersScreen({
+    super.key,
+    required this.membersService,
+    required this.saveMemberService,
+    required this.teamsService,
+  });
 
   @override
   State<MembersScreen> createState() => _MembersScreenState();
@@ -32,15 +41,21 @@ class _MembersScreenState extends State<MembersScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Integrantes'),
+        title: const Text('Members'),
         actions: [
           IconButton(
             icon: const Icon(Icons.add),
             onPressed: () {
               Navigator.push(
                 context,
-                MaterialPageRoute(builder: (_) => const AddEditMemberScreen()),
-              );
+                MaterialPageRoute(
+                  builder: (_) => AddEditMemberScreen(
+                    saveMemberService: widget.saveMemberService,
+                    membersService: widget.membersService,
+                    teamsService: widget.teamsService,
+                  ),
+                ),
+              ).then((_) => _reload());
             },
           ),
         ],
@@ -83,9 +98,14 @@ class _MembersScreenState extends State<MembersScreen> {
                     Navigator.push(
                       context,
                       MaterialPageRoute(
-                        builder: (_) => MemberViewScreen(member: member),
+                        builder: (_) => MemberViewScreen(
+                          member: member,
+                          saveMemberService: widget.saveMemberService,
+                          membersService: widget.membersService,
+                          teamsService: widget.teamsService,
+                        ),
                       ),
-                    );
+                    ).then((_) => _reload());
                   },
                   child: const Text('View'),
                 ),

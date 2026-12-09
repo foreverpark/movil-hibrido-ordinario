@@ -1,11 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:movil_hibrido_ordinario/teams/AddEditTeamScreen.dart';
+import 'package:movil_hibrido_ordinario/teams/SaveTeamService.dart';
 import 'package:movil_hibrido_ordinario/teams/Team.dart';
 
 class TeamViewScreen extends StatelessWidget {
   final Team team;
+  final SaveTeamService saveTeamService;
 
-  const TeamViewScreen({super.key, required this.team});
+  const TeamViewScreen({
+    super.key,
+    required this.team,
+    required this.saveTeamService,
+  });
 
   static const List<String> subTeams = [
     'equipo 1',
@@ -32,7 +38,10 @@ class TeamViewScreen extends StatelessWidget {
               Navigator.push(
                 context,
                 MaterialPageRoute(
-                  builder: (_) => AddEditTeamScreen(team: team),
+                  builder: (_) => AddEditTeamScreen(
+                    team: team,
+                    saveTeamService: saveTeamService,
+                  ),
                 ),
               );
             },
