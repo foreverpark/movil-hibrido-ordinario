@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:movil_hibrido_ordinario/members/AddEditMemberScreen.dart';
 import 'package:movil_hibrido_ordinario/members/Member.dart';
 import 'package:movil_hibrido_ordinario/members/MembersService.dart';
 
@@ -29,7 +30,20 @@ class _MembersScreenState extends State<MembersScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Integrantes')),
+      appBar: AppBar(
+        title: const Text('Integrantes'),
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.add),
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => const AddEditMemberScreen()),
+              );
+            },
+          ),
+        ],
+      ),
       body: FutureBuilder<List<Member>>(
         future: _membersFuture,
         builder: (context, snapshot) {
