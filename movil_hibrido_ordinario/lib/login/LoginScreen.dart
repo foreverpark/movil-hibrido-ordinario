@@ -4,6 +4,7 @@ import 'package:movil_hibrido_ordinario/navigation/navigation.dart';
 import 'package:movil_hibrido_ordinario/members/MembersService.dart';
 import 'package:movil_hibrido_ordinario/members/SaveMemberService.dart';
 import 'package:movil_hibrido_ordinario/teams/SaveTeamService.dart';
+import 'package:movil_hibrido_ordinario/teams/TeamMembersService.dart';
 import 'package:movil_hibrido_ordinario/teams/TeamsService.dart';
 
 class LoginScreen extends StatefulWidget {
@@ -12,6 +13,7 @@ class LoginScreen extends StatefulWidget {
   final TeamsService teamsService;
   final SaveMemberService saveMemberService;
   final SaveTeamService saveTeamService;
+  final TeamMembersService teamMembersService;
 
   const LoginScreen({
     super.key,
@@ -20,6 +22,7 @@ class LoginScreen extends StatefulWidget {
     required this.teamsService,
     required this.saveMemberService,
     required this.saveTeamService,
+    required this.teamMembersService,
   });
 
   @override
@@ -63,6 +66,7 @@ class _LoginScreenState extends State<LoginScreen> {
             teamsService: widget.teamsService,
             saveMemberService: widget.saveMemberService,
             saveTeamService: widget.saveTeamService,
+            teamMembersService: widget.teamMembersService,
           ),
         ),
       );

@@ -12,6 +12,8 @@ import 'package:movil_hibrido_ordinario/members/SaveMemberService.dart';
 import 'package:movil_hibrido_ordinario/members/UpdateMemberApi.dart';
 import 'package:movil_hibrido_ordinario/teams/CreateTeamApi.dart';
 import 'package:movil_hibrido_ordinario/teams/SaveTeamService.dart';
+import 'package:movil_hibrido_ordinario/teams/TeamMembersApi.dart';
+import 'package:movil_hibrido_ordinario/teams/TeamMembersService.dart';
 import 'package:movil_hibrido_ordinario/teams/TeamsApi.dart';
 import 'package:movil_hibrido_ordinario/teams/TeamsService.dart';
 import 'package:movil_hibrido_ordinario/teams/UpdateTeamApi.dart';
@@ -40,6 +42,9 @@ void main() {
     createTeamApi: CreateTeamApi(httpClient: httpClient, session: session),
     updateTeamApi: UpdateTeamApi(httpClient: httpClient, session: session),
   );
+  final teamMembersService = TeamMembersService(
+    teamMembersApi: TeamMembersApi(httpClient: httpClient, session: session),
+  );
   runApp(
     MainApp(
       loginService: loginService,
@@ -47,6 +52,7 @@ void main() {
       teamsService: teamsService,
       saveMemberService: saveMemberService,
       saveTeamService: saveTeamService,
+      teamMembersService: teamMembersService,
     ),
   );
 }
@@ -57,6 +63,7 @@ class MainApp extends StatelessWidget {
   final TeamsService teamsService;
   final SaveMemberService saveMemberService;
   final SaveTeamService saveTeamService;
+  final TeamMembersService teamMembersService;
 
   const MainApp({
     super.key,
@@ -65,6 +72,7 @@ class MainApp extends StatelessWidget {
     required this.teamsService,
     required this.saveMemberService,
     required this.saveTeamService,
+    required this.teamMembersService,
   });
 
   @override
@@ -76,6 +84,7 @@ class MainApp extends StatelessWidget {
         teamsService: teamsService,
         saveMemberService: saveMemberService,
         saveTeamService: saveTeamService,
+        teamMembersService: teamMembersService,
       ),
     );
   }

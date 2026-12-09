@@ -14,6 +14,7 @@ class MemberDto {
   final String? payFrequency;
   final String? managerId;
   final String? teamId;
+  final List<dynamic>? contactMethods;
   final bool active;
 
   MemberDto({
@@ -32,6 +33,7 @@ class MemberDto {
     required this.payFrequency,
     required this.managerId,
     required this.teamId,
+    required this.contactMethods,
     required this.active,
   });
 
@@ -50,6 +52,7 @@ class MemberDto {
     'payFrequency': ?payFrequency,
     'manager_id': managerId,
     'team_id': ?teamId,
+    'contactMethods': ?contactMethods,
     'active': active,
   };
 }

@@ -37,7 +37,9 @@ class MemberViewScreen extends StatelessWidget {
                     teamsService: teamsService,
                   ),
                 ),
-              );
+              ).then((saved) {
+                if (saved == true && context.mounted) Navigator.pop(context);
+              });
             },
           ),
         ],
@@ -63,6 +65,10 @@ class MemberViewScreen extends StatelessWidget {
                 Text(
                   '${member.commencementDate.toString().split(' ')[0]} - ${member.endDate?.toString().split(' ')[0] ?? ''}',
                 ),
+                Text('Last updated by ${member.updatedBy ?? ''}'),
+                Text('Contact Methods'),
+                for (final c in member.contactMethods)
+                  Text('${c['platform']} - ${c['tag']}'),
                 Text('Manager'),
                 if (member.manager != null)
                   Text(

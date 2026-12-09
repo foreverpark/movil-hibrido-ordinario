@@ -1,3 +1,5 @@
+import 'package:movil_hibrido_ordinario/teams/Team.dart';
+
 class Member {
   final String id;
   final String firstName;
@@ -14,7 +16,12 @@ class Member {
   final DateTime? contractEndDate;
   final String? employmentType;
   final String? arrangementType;
+  final double? payRate;
+  final String? payFrequency;
+  final Team? team;
   final Member? manager;
+  final List<dynamic> contactMethods;
+  final String? updatedBy;
   final bool active;
 
   Member({
@@ -33,7 +40,12 @@ class Member {
     required this.contractEndDate,
     required this.employmentType,
     required this.arrangementType,
+    required this.payRate,
+    required this.payFrequency,
+    required this.team,
     required this.manager,
+    required this.contactMethods,
+    required this.updatedBy,
     required this.active,
   });
 
@@ -55,9 +67,14 @@ class Member {
       contractEndDate: DateTime.tryParse(json['contractEndDate'] ?? ''),
       employmentType: json['employmentType'],
       arrangementType: json['arrangementType'],
+      payRate: (json['payRate'] as num?)?.toDouble(),
+      payFrequency: json['payFrequency'],
+      team: json['team'] == null ? null : Team.fromJson(json['team']),
       manager: json['manager'] == null
           ? null
           : Member.fromJson(json['manager']),
+      contactMethods: json['contactMethods'] ?? [],
+      updatedBy: json['updated_by'],
       active: json['active'] ?? false,
     );
   }

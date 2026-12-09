@@ -1,16 +1,23 @@
 import 'package:flutter/material.dart';
+import 'package:movil_hibrido_ordinario/members/Member.dart';
+import 'package:movil_hibrido_ordinario/members/MembersService.dart';
 import 'package:movil_hibrido_ordinario/teams/SaveTeamService.dart';
 import 'package:movil_hibrido_ordinario/teams/Team.dart';
 import 'package:movil_hibrido_ordinario/teams/TeamDto.dart';
+import 'package:movil_hibrido_ordinario/teams/TeamsService.dart';
 
 class AddEditTeamScreen extends StatefulWidget {
   final Team? team;
   final SaveTeamService saveTeamService;
+  final MembersService membersService;
+  final TeamsService teamsService;
 
   const AddEditTeamScreen({
     super.key,
     this.team,
     required this.saveTeamService,
+    required this.membersService,
+    required this.teamsService,
   });
   @override
   State<AddEditTeamScreen> createState() => _AddEditTeamScreenState();
@@ -22,6 +29,21 @@ class _AddEditTeamScreenState extends State<AddEditTeamScreen> {
   late String? description = widget.team?.description;
   late DateTime? startDate = widget.team?.startDate;
   late DateTime? endDate = widget.team?.endDate;
+  late String? managerId = widget.team?.managerId;
+  late String? parentId = widget.team?.parentId;
+  List<Member> members = [];
+  List<Team> teams = [];
+
+  @override
+  void initState() {
+    super.initState();
+    widget.membersService.getMembers().then((v) {
+      if (mounted) setState(() => members = v);
+    });
+    widget.teamsService.getTeams().then((v) {
+      if (mounted) setState(() => teams = v);
+    });
+  }
 
   Future<DateTime?> pickDate(DateTime? date) => showDatePicker(
     context: context,
@@ -56,22 +78,30 @@ class _AddEditTeamScreenState extends State<AddEditTeamScreen> {
           ),
           ListTile(
             title: const Text('Parent'),
-            trailing: OutlinedButton(
-              onPressed: () {
-                debugPrint('seleccionar equipo'); // get all teams then change state parent field null -> this when sending post
-              },
-              child: const Text('Select Team'),
+            trailing: DropdownButton<String>(
+              value: teams.any((t) => t.id == parentId) ? parentId : null,
+              hint: const Text('Select Team'),
+              items: [
+                for (final t in teams)
+                  if (t.id != widget.team?.id)
+                    DropdownMenuItem(value: t.id, child: Text(t.name)),
+              ],
+              onChanged: (value) => setState(() => parentId = value),
             ),
           ),
           ListTile(
             title: const Text('Manager'),
-            trailing: OutlinedButton(
-              onPressed: () {
-                debugPrint(
-                  'seleccionar manager',
-                ); // get members then put em on a dropdown maybe?
-              },
-              child: const Text('Select Member'),
+            trailing: DropdownButton<String>(
+              value: members.any((m) => m.id == managerId) ? managerId : null,
+              hint: const Text('Select Member'),
+              items: [
+                for (final m in members)
+                  DropdownMenuItem(
+                    value: m.id,
+                    child: Text('${m.firstName} ${m.lastName}'),
+                  ),
+              ],
+              onChanged: (value) => setState(() => managerId = value),
             ),
           ),
           ListTile(
@@ -116,11 +146,13 @@ class _AddEditTeamScreenState extends State<AddEditTeamScreen> {
                       description: description,
                       startDate: startDate,
                       endDate: endDate,
+                      managerId: managerId,
+                      parentId: parentId,
                       active: active,
                     ),
                   );
                   if (!context.mounted) return;
-                  Navigator.pop(context);
+                  Navigator.pop(context, true);
                 } catch (_) {
                   if (!context.mounted) return;
                   ScaffoldMessenger.of(context).showSnackBar(

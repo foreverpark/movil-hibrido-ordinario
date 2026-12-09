@@ -36,18 +36,25 @@ class _AddEditMemberScreenState extends State<AddEditMemberScreen> {
   late DateTime? endDate = widget.member?.endDate;
   late DateTime? contractStartDate = widget.member?.contractStartDate;
   late DateTime? contractEndDate = widget.member?.contractEndDate;
-  double? payRate;
-  String? payFrequency;
+  late double? payRate = widget.member?.payRate;
+  late String? payFrequency = widget.member?.payFrequency;
   late String? managerId = widget.member?.manager?.id;
-  String? teamId;
+  late String? teamId = widget.member?.team?.id;
+  late String? platform =
+      widget.member?.contactMethods.firstOrNull?['platform'];
+  late String? tag = widget.member?.contactMethods.firstOrNull?['tag'];
   List<Member> members = [];
   List<Team> teams = [];
 
   @override
   void initState() {
     super.initState();
-    widget.membersService.getMembers().then((v) => setState(() => members = v));
-    widget.teamsService.getTeams().then((v) => setState(() => teams = v));
+    widget.membersService.getMembers().then((v) {
+      if (mounted) setState(() => members = v);
+    });
+    widget.teamsService.getTeams().then((v) {
+      if (mounted) setState(() => teams = v);
+    });
   }
 
   Future<DateTime?> pickDate(DateTime? date) => showDatePicker(
@@ -98,7 +105,8 @@ class _AddEditMemberScreenState extends State<AddEditMemberScreen> {
                 Text('Secondary Email'),
                 TextFormField(
                   initialValue: secondaryEmail,
-                  onChanged: (value) => secondaryEmail = value,
+                  onChanged: (value) =>
+                      secondaryEmail = value.isEmpty ? null : value,
                 ),
               ],
             ),
@@ -110,11 +118,20 @@ class _AddEditMemberScreenState extends State<AddEditMemberScreen> {
             padding: const EdgeInsets.only(left: 16),
             child: Row(
               children: [
-                OutlinedButton(
-                  onPressed: () {},
-                  child: const Text('Select Plataform'),
+                Expanded(
+                  child: TextFormField(
+                    initialValue: platform,
+                    decoration: const InputDecoration(hintText: 'Platform'),
+                    onChanged: (value) => platform = value,
+                  ),
                 ),
-                Expanded(child: TextField()),
+                Expanded(
+                  child: TextFormField(
+                    initialValue: tag,
+                    decoration: const InputDecoration(hintText: 'Tag'),
+                    onChanged: (value) => tag = value,
+                  ),
+                ),
               ],
             ),
           ),
@@ -142,7 +159,7 @@ class _AddEditMemberScreenState extends State<AddEditMemberScreen> {
             child: Row(
               children: [
                 DropdownButton<String>(
-                  value: teamId,
+                  value: teams.any((t) => t.id == teamId) ? teamId : null,
                   hint: const Text('Select Team'),
                   items: [
                     for (final t in teams)
@@ -159,11 +176,15 @@ class _AddEditMemberScreenState extends State<AddEditMemberScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text('Pay rate'),
-                TextField(
+                TextFormField(
+                  initialValue: payRate?.toString(),
                   onChanged: (value) => payRate = double.tryParse(value),
                 ),
                 Text('Pay frequency'),
-                TextField(onChanged: (value) => payFrequency = value),
+                TextFormField(
+                  initialValue: payFrequency,
+                  onChanged: (value) => payFrequency = value,
+                ),
               ],
             ),
           ),
@@ -239,11 +260,16 @@ class _AddEditMemberScreenState extends State<AddEditMemberScreen> {
                       payFrequency: payFrequency,
                       managerId: managerId,
                       teamId: teamId,
+                      contactMethods: platform == null
+                          ? null
+                          : [
+                              {'platform': platform, 'tag': tag ?? ''},
+                            ],
                       active: active,
                     ),
                   );
                   if (!context.mounted) return;
-                  Navigator.pop(context);
+                  Navigator.pop(context, true);
                 } catch (_) {
                   if (!context.mounted) return;
                   ScaffoldMessenger.of(context).showSnackBar(
