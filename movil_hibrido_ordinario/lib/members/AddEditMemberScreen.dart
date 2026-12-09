@@ -1,13 +1,16 @@
 import 'package:flutter/material.dart';
+import 'package:movil_hibrido_ordinario/members/Member.dart';
 
 class AddEditMemberScreen extends StatefulWidget {
-  const AddEditMemberScreen({super.key});
+  final Member? member;
+
+  const AddEditMemberScreen({super.key, this.member});
   @override
   State<AddEditMemberScreen> createState() => _AddEditMemberScreenState();
 }
 
 class _AddEditMemberScreenState extends State<AddEditMemberScreen> {
-  bool active = true;
+  late bool active = widget.member?.active ?? true;
 
   @override
   Widget build(BuildContext context) {
@@ -22,18 +25,18 @@ class _AddEditMemberScreenState extends State<AddEditMemberScreen> {
               children: [
                 Text('Member Name'),
                 Text('First Name'),
-                TextField(),
+                TextFormField(initialValue: widget.member?.firstName),
                 Text('Middle Name'),
-                TextField(),
+                TextFormField(initialValue: widget.member?.middleName),
                 Text('Last Name'),
-                TextField(),
+                TextFormField(initialValue: widget.member?.lastName),
                 Text('Preferred Name'),
-                TextField(),
+                TextFormField(initialValue: widget.member?.preferredFirstName),
                 Text('Contact'),
                 Text('Primary Email'),
-                TextField(),
+                TextFormField(initialValue: widget.member?.mainEmail),
                 Text('Secondary Email'),
-                TextField(),
+                TextFormField(initialValue: widget.member?.secondaryEmail),
               ],
             ),
           ),

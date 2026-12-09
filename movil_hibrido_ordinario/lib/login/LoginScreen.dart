@@ -2,15 +2,18 @@ import 'package:flutter/material.dart';
 import 'package:movil_hibrido_ordinario/login/LoginService.dart';
 import 'package:movil_hibrido_ordinario/navigation/navigation.dart';
 import 'package:movil_hibrido_ordinario/members/MembersService.dart';
+import 'package:movil_hibrido_ordinario/teams/TeamsService.dart';
 
 class LoginScreen extends StatefulWidget {
   final LoginService loginService;
   final MembersService membersService;
+  final TeamsService teamsService;
 
   const LoginScreen({
     super.key,
     required this.loginService,
     required this.membersService,
+    required this.teamsService,
   });
 
   @override
@@ -49,7 +52,10 @@ class _LoginScreenState extends State<LoginScreen> {
 
       Navigator.of(context).pushReplacement(
         MaterialPageRoute(
-          builder: (_) => NavigatorBar(membersService: widget.membersService),
+          builder: (_) => NavigatorBar(
+            membersService: widget.membersService,
+            teamsService: widget.teamsService,
+          ),
         ),
       );
     } catch (_) {
@@ -77,11 +83,11 @@ class _LoginScreenState extends State<LoginScreen> {
                 children: [
                   TextFormField(
                     controller: _usernameController,
-                    decoration: const InputDecoration(labelText: 'Username'),
+                    decoration: const InputDecoration(labelText: 'Email'),
                     textInputAction: TextInputAction.next,
                     validator: (value) =>
                         (value == null || value.trim().isEmpty)
-                        ? 'Username is required'
+                        ? 'Email is required'
                         : null,
                   ),
                   const SizedBox(height: 16),

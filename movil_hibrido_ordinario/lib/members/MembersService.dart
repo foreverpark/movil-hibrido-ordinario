@@ -16,8 +16,7 @@ class MembersService extends AbstractServiceHandler<void, List<Member>> {
   @override
   Future<List<Member>> doExecute(void input) async {
     final body = await membersApi.execute(null);
-    final json = jsonDecode(body) as Map<String, dynamic>;
-    final members = json['members'] as List<dynamic>;
+    final members = jsonDecode(body) as List<dynamic>;
     return members
         .map((item) => Member.fromJson(item as Map<String, dynamic>))
         .toList();

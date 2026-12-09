@@ -2,10 +2,16 @@ import 'package:flutter/material.dart';
 import 'package:movil_hibrido_ordinario/members/MembersService.dart';
 import 'package:movil_hibrido_ordinario/members/MembersScreen.dart';
 import 'package:movil_hibrido_ordinario/teams/TeamsScreen.dart';
+import 'package:movil_hibrido_ordinario/teams/TeamsService.dart';
 
 class NavigatorBar extends StatefulWidget {
   final MembersService membersService;
-  const NavigatorBar({super.key, required this.membersService});
+  final TeamsService teamsService;
+  const NavigatorBar({
+    super.key,
+    required this.membersService,
+    required this.teamsService,
+  });
 
   @override
   State<NavigatorBar> createState() => _NavigatorBarState();
@@ -17,10 +23,11 @@ class _NavigatorBarState extends State<NavigatorBar> {
   @override
   Widget build(BuildContext context) {
     final membersService = widget.membersService;
+    final teamsService = widget.teamsService;
 
     final List<Widget> screens = [
       MembersScreen(membersService: membersService),
-      TeamsScreen(), // falta el teamsService y todo eso mirroring lo de members
+      TeamsScreen(teamsService: teamsService),
     ];
 
     const List<BottomNavigationBarItem> items = [

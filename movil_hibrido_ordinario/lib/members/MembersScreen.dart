@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:movil_hibrido_ordinario/members/AddEditMemberScreen.dart';
 import 'package:movil_hibrido_ordinario/members/Member.dart';
+import 'package:movil_hibrido_ordinario/members/MemberViewScreen.dart';
 import 'package:movil_hibrido_ordinario/members/MembersService.dart';
 
 class MembersScreen extends StatefulWidget {
@@ -73,8 +74,21 @@ class _MembersScreenState extends State<MembersScreen> {
             itemBuilder: (context, index) {
               final member = members[index];
               return ListTile(
-                title: Text(member.preferredName),
+                title: Text(
+                  '${member.preferredFirstName ?? member.firstName} ${member.preferredLastName ?? member.lastName}',
+                ),
                 subtitle: Text("${member.title}"),
+                trailing: OutlinedButton(
+                  onPressed: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (_) => MemberViewScreen(member: member),
+                      ),
+                    );
+                  },
+                  child: const Text('View'),
+                ),
               );
             },
           );

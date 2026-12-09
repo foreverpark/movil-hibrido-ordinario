@@ -1,13 +1,16 @@
 import 'package:flutter/material.dart';
+import 'package:movil_hibrido_ordinario/teams/Team.dart';
 
 class AddEditTeamScreen extends StatefulWidget {
-  const AddEditTeamScreen({super.key});
+  final Team? team;
+
+  const AddEditTeamScreen({super.key, this.team});
   @override
   State<AddEditTeamScreen> createState() => _AddEditTeamScreenState();
 }
 
 class _AddEditTeamScreenState extends State<AddEditTeamScreen> {
-  bool active = true;
+  late bool active = widget.team?.active ?? true;
 
   @override
   Widget build(BuildContext context) {
@@ -21,9 +24,9 @@ class _AddEditTeamScreenState extends State<AddEditTeamScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text('Team Name'),
-                TextField(),
+                TextFormField(initialValue: widget.team?.name),
                 Text('Description'),
-                TextField(),
+                TextFormField(initialValue: widget.team?.description),
               ],
             ),
           ),

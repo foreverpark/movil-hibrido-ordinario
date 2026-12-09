@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:movil_hibrido_ordinario/teams/AddEditTeamScreen.dart';
+import 'package:movil_hibrido_ordinario/teams/Team.dart';
 
 class TeamViewScreen extends StatelessWidget {
-  const TeamViewScreen({super.key});
+  final Team team;
+
+  const TeamViewScreen({super.key, required this.team});
 
   static const List<String> subTeams = [
     'equipo 1',
@@ -20,7 +23,7 @@ class TeamViewScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Team Name'),
+        title: Text(team.name),
         centerTitle: true,
         actions: [
           IconButton(
@@ -28,7 +31,9 @@ class TeamViewScreen extends StatelessWidget {
             onPressed: () {
               Navigator.push(
                 context,
-                MaterialPageRoute(builder: (_) => const AddEditTeamScreen()),
+                MaterialPageRoute(
+                  builder: (_) => AddEditTeamScreen(team: team),
+                ),
               );
             },
           ),
@@ -41,9 +46,11 @@ class TeamViewScreen extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('Description'), // get from api
-                Text('This is a description. Yada yada yada.'), // get from api
-                Text('Last updated on uhhh idk.'), // get from api
+                Text('Description'),
+                Text(team.description ?? ''),
+                Text(
+                  'Last updated on ${team.updatedAt.toString().split(' ')[0]}',
+                ),
                 OutlinedButton(
                   onPressed: () {},
                   child: const Text('View all members'),
@@ -57,12 +64,7 @@ class TeamViewScreen extends StatelessWidget {
               title: Text(team),
               subtitle: const Text('7 subteams, 31 members'), // construct from getters probs, subteam.count and members.count
               trailing: OutlinedButton(
-                onPressed: () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(builder: (_) => const TeamViewScreen()),
-                  );
-                },
+                onPressed: () {},
                 child: const Text('View'),
               ),
             ),
